@@ -67,6 +67,10 @@ describe('Manipulating the todo list (R8) - Add and Toggle', () => {
     cy.get('.todo-item').should('have.length', 2)
     cy.contains(task.newTodo).should('be.visible')
     cy.contains(task.todos).should('be.visible')
+
+    //Check if new todo item is active
+    cy.get('.todo-item').eq(1).find('.checker')
+      .should('have.class', 'unchecked')
   })
 
   it('R8UC1.2 - should have the Add button disabled when input is empty', () => {
@@ -77,29 +81,39 @@ describe('Manipulating the todo list (R8) - Add and Toggle', () => {
       .should('be.disabled')
   })
 
-  it('R8UC1.3 - should not create a todo item when input is empty', () => {
-    //check it there is only 1 todo item in the task
-    //try to submit an empty todo item
-    //check if no empty todo item was created
+  it('R8UC1.3 - should not create a todo item when the user does not press on the "Add" button', () => {
+    //Check if only 1 todo item in the task
     cy.get('.todo-item').should('have.length', 1)
+    cy.contains(task.todos).should('be.visible')
 
+    //write description for a new todo item but not click on the "Add" button
     cy.get('.popup-inner .inline-form input[type=text]')
-      .should('have.value', '')
-    cy.get('.popup-inner .inline-form input[type=submit]')
-      .click()
-    cy.wait(1000)
+      .type(task.newTodo)
 
+    //check if no new todo item has been created
     cy.get('.todo-item').should('have.length', 1)
+    cy.contains(task.newTodo).should('not.exist')
     cy.contains(task.todos).should('be.visible')
   })
 
-  it('R8UC2 - should toggle a todo item from active to done and back', () => {
+  it('R8UC2.1 - should toggle a todo item from active to done', () => {
     //toggle a todo item from active to done
     cy.get('.todo-item').first().find('.checker')
       .should('have.class', 'unchecked')
 
     cy.get('.todo-item').first().find('.checker').click()
 
+    cy.get('.todo-item').first().find('.checker')
+      .should('have.class', 'checked')
+    cy.get('.todo-item').first().find('.editable')
+      .should('have.css', 'text-decoration')
+      .and('contain', 'line-through')
+  })
+
+    it('R8UC2.2 - should toggle a todo item from done to active', () => {
+    //establish precondition - a "done" todo item
+    cy.get('.todo-item').first().find('.checker').click()
+    
     cy.get('.todo-item').first().find('.checker')
       .should('have.class', 'checked')
     cy.get('.todo-item').first().find('.editable')
