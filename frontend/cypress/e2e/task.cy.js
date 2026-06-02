@@ -20,13 +20,12 @@ beforeEach(() => {
 
         cy.contains('.title-overlay', task.title)
           .click({ force: true })
-
       })
     })
   })
 })
 
-    it('R8UC1.1 - should append a new todo item at bottom of todo list', () => {
+  it('R8UC1.1 - should append a new todo item at bottom of todo list', () => {
     //Check if only 1 todo item in the task
     cy.get('@task').then((task) => {
       cy.get('.todo-item').should('have.length', 1)
@@ -102,7 +101,7 @@ beforeEach(() => {
       .and('contain', 'line-through')
   })
 
-    it('R8UC2.2 - should toggle a todo item from done to active', () => {
+  it('R8UC2.2 - should toggle a todo item from done to active', () => {
     //establish precondition - a "done" todo item
     cy.get('.todo-item').first().find('.checker').click()
     
@@ -144,7 +143,6 @@ beforeEach(() => {
     const user = users.user1
 
     cy.cleanupUser(user.email)
-
     })
   })
 })
