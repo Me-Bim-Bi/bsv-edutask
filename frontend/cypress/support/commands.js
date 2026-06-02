@@ -14,21 +14,27 @@
 
 // Clean up a user by email
 Cypress.Commands.add('cleanupUser', (email) => {
+  if (!email) {
+    Cypress.log({ name: 'cleanupUser', message: 'skipped (no email)' })
+    return
+  }
   cy.request({
     method: 'GET',
     url: `http://localhost:5000/users/bymail/${email}`,
     failOnStatusCode: false
   }).then((response) => {
-    if (
-      response.status === 200 &&
-      response.body &&
-      response.body._id
-    ) {
-      cy.request({
-        method: 'DELETE',
-        url: `http://localhost:5000/users/${response.body._id.$oid}`
-      })
+    const id =
+      response.body?._id?.$oid ||
+      response.body?._id
+    if (!id) {
+      Cypress.log({ name: 'cleanupUser', message: `no user found for ${email}` })
+      return
     }
+    return cy.request({
+      method: 'DELETE',
+      url: `http://localhost:5000/users/${id}`,
+      failOnStatusCode: false
+    })
   })
 })
 

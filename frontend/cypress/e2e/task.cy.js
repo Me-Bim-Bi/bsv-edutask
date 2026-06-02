@@ -7,9 +7,6 @@ describe('Manipulating the todo list (R8) - Add and Toggle', () => {
 beforeEach(() => {
   cy.fixture('user.json').then((users) => {
     const user = users.user1
-
-    cy.cleanupUser(user.email)
-
     cy.createUser(user).then((createdUser) => {
 
       cy.login(createdUser.email)
