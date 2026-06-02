@@ -19,7 +19,11 @@ Cypress.Commands.add('cleanupUser', (email) => {
     url: `http://localhost:5000/users/bymail/${email}`,
     failOnStatusCode: false
   }).then((response) => {
-    if (response.status === 200 && response.body._id) {
+    if (
+      response.status === 200 &&
+      response.body &&
+      response.body._id
+    ) {
       cy.request({
         method: 'DELETE',
         url: `http://localhost:5000/users/${response.body._id.$oid}`
